@@ -146,3 +146,7 @@ body.dark .slc{background:#1b2a4a;color:#e8eefc;border-color:#33466f}body.dark .
 body.dark #custNote{background:#1b2a4a!important;border-color:#33466f!important;color:#e8eefc}
 body.dark #gSum,body.dark #gHint{color:#e2e8f0}
 #mSlot,#mGPv{z-index:110}
+
+/* logo baru */
+.logo{width:92px;height:92px;margin:0 auto 6px;filter:drop-shadow(0 4px 8px #0007)}.logo svg{width:100%;height:100%;display:block}
+.brand em.sm{font-size:28px;line-height:1.15}
