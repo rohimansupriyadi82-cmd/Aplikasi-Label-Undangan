@@ -127,3 +127,22 @@ body.dark input,body.dark select,body.dark textarea{background:#0f1a33!important
 body.dark .dt th{background:#223458;color:#fff}body.dark .dt td{border-color:#26375e}body.dark .dt tr.dup{background:#3a1d26}body.dark .dt td[contenteditable]:focus{background:#1b2a4a}
 body.dark #sum,body.dark #warn{color:#e2e8f0}body.dark a{color:#8fb4ff!important}body.dark .tourc{background:#1b2a4a;color:#e8eefc}
 @media print{body.dark{background:#fff!important}}
+/* ---- v3: label umum, hadir & kartu, posisi label ---- */
+.modeb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modeb button{min-width:0}.modeb button.alt{border-style:dashed}
+.page .c.empty{background:repeating-linear-gradient(45deg,#f1f3f8,#f1f3f8 1.2mm,#fff 1.2mm,#fff 2.4mm);outline:.2mm dashed #bbb;border-radius:1.2mm}
+.pn{position:absolute;left:.8mm;top:.4mm;font:700 7pt Tahoma,sans-serif;color:#8a97b8;z-index:3}
+.page.doc{display:block;box-sizing:border-box;font-family:Tahoma,Verdana,sans-serif;color:#000}
+.dtb{border-collapse:collapse;table-layout:fixed;width:100%;font-size:10pt;color:#000}
+.dtb th,.dtb td{border:.25mm solid #000;padding:0 1.2mm;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dtb td{height:7.2mm}.dtb th{height:9mm;background:#eee;font-size:9.5pt}
+.gtab{width:100%;border-collapse:collapse;font-size:14px}.gtab th{position:sticky;top:0;background:#eaf2ff;text-align:left;padding:8px 10px;z-index:1}.gtab td{padding:6px 10px;border-top:1px solid #eef1f8}
+.gtab td[contenteditable]:focus{outline:2px solid #1f78ff;background:#f3f8ff}.gtab td[contenteditable]:hover{background:#f7faff}
+.slg{display:grid;gap:5px;max-width:420px;margin:0 auto}
+.slc{border:2px solid #b9cdf5;background:#f4f8ff;border-radius:7px;font:600 14px Poppins,sans-serif;color:#13235b;cursor:pointer;min-height:26px}
+.slc.used{background:#ffe3e0;border-color:#e57373;color:#c0392b}
+@media print{#sheet .page:last-child{page-break-after:auto}}
+body.dark .gtab th{background:#223458;color:#fff}body.dark .gtab td{border-color:#26375e}body.dark .gtab td[contenteditable]:focus{background:#1b2a4a}
+body.dark .slc{background:#1b2a4a;color:#e8eefc;border-color:#33466f}body.dark .slc.used{background:#4a2330;color:#ff9a9a;border-color:#a8505c}
+body.dark #custNote{background:#1b2a4a!important;border-color:#33466f!important;color:#e8eefc}
+body.dark #gSum,body.dark #gHint{color:#e2e8f0}
+#mSlot,#mGPv{z-index:110}
