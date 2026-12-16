@@ -334,6 +334,7 @@ body.dark #gSum,body.dark #gHint{color:#e2e8f0}
       <div class="dd"><span>✥</span><div><label>Posisi Cetak</label><select id="pos"><option value="0,0">Default</option><option value="0.5,0">Geser Kanan 0.5mm</option><option value="-0.5,0">Geser Kiri 0.5mm</option><option value="0,0.5">Geser Bawah 0.5mm</option><option value="0,-0.5">Geser Atas 0.5mm</option><option value="0,1">Geser Bawah 1mm</option><option value="0,-1">Geser Atas 1mm</option><option value="1,0">Geser Kanan 1mm</option><option value="-1,0">Geser Kiri 1mm</option><option value="0,2">Geser Bawah 2mm</option><option value="0,-2">Geser Atas 2mm</option><option value="2,0">Geser Kanan 2mm</option><option value="-2,0">Geser Kiri 2mm</option></select></div></div>
      </div>
      <div id="custNote" style="display:none;margin-top:8px;font-size:13px;background:#eaf2ff;border:1px solid #b9cdf5;border-radius:10px;padding:6px 10px"></div>
+     <div style="margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Mulai cetak dari label ke- <input type="number" id="mulaiKe" min="1" max="60" style="width:70px;padding:5px 8px;border:1.5px solid #d6e0f5;border-radius:8px;font:inherit"> <button type="button" class="btn light" id="mulaiAwal" style="padding:6px 12px;font-size:14px">↺ Lembar baru (mulai dari 1)</button></div>
      <div style="margin-top:8px;font-size:13px;color:#4a5a86">Memakai lembar label bekas? <a href="#" id="bSlot" style="color:#1b4fc4;font-weight:600">🔲 Tandai posisi label yang sudah terpakai</a>.</div>
      <div style="margin-top:8px;font-size:13px;color:#4a5a86">Belum punya kertas label? <a href="#" id="bTest" style="color:#1b4fc4;font-weight:600">Cetak halaman uji (bingkai label)</a> di HVS biasa untuk mengecek posisi.</div>
     </div>
@@ -510,6 +511,36 @@ body.dark #gSum,body.dark #gHint{color:#e2e8f0}
    teks.querySelectorAll('div').forEach(function(d){var pt=parseFloat(d.style.fontSize)*.85;d.style.fontSize=pt+'pt';d.style.lineHeight=LH(pt)+'mm'});
   });
   return wadah.innerHTML;
+ };
+})();
+</script>
+<script id="mulai-js">
+/* Posisi awal cetak hanya maju jika pengguna memastikan label benar-benar tercetak */
+(function(){
+ if(typeof doPrint!=='function') return;
+ var isi=document.getElementById('mulaiKe'), asli=doPrint, tunggu=null;
+ function tampil(){isi.value=S.opt.start||1}
+ function atur(n){S.opt.start=Math.max(1,Math.floor(+n)||1);S.used=[];save();fillSet();tampil()}
+ isi.onchange=function(){atur(isi.value)};
+ document.getElementById('mulaiAwal').onclick=function(){atur(1);toast('Cetak berikutnya mulai dari label ke-1')};
+ document.getElementById('oStart').addEventListener('change',tampil);
+ /* sekali saja: kembalikan posisi yang terlanjur maju akibat cetak yang dibatalkan */
+ if(!S.opt.sudahReset){S.opt.sudahReset=true;atur(1)} else tampil();
+ addEventListener('afterprint',function(){
+  if(!tunggu) return; var t=tunggu; tunggu=null;
+  setTimeout(function(){
+   if(confirm('Apakah label sudah benar-benar tercetak di kertas label?\n\nOK = cetak berikutnya mulai dari label ke-'+t.baru+'\nBatal = posisi tetap (misalnya cetak dibatalkan atau hanya uji coba)')) atur(t.baru);
+  },100);
+ });
+ doPrint=function(test){
+  var lama=S.opt.start, bekas=(S.used||[]).slice();
+  asli(test);
+  if(test) return;
+  var baru=S.opt.start;
+  if(baru===lama && !bekas.length) { if(!S.data.some(function(r){return r.on})) return; }
+  S.opt.start=lama;S.used=bekas;save();fillSet();tampil();
+  tunggu={baru:baru};
+  toast('Membuka jendela cetak…');
  };
 })();
 </script>
