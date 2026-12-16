@@ -323,6 +323,7 @@ body.dark #gSum,body.dark #gHint{color:#e2e8f0}
       <input type="file" id="fi" accept=".xlsx,.xls" hidden>
      </div>
      <div class="step" id="secDesign" style="margin-top:14px"><b class="n">2</b><div><h3>Pilih Desain Label</h3><p>Tentukan desain label undangan sesuai kebutuhan</p></div></div>
+     <label class="only-u" style="display:block;margin:8px 0 0 48px;font-size:14px;font-weight:600;cursor:pointer"><input type="checkbox" id="cetakDesain"> Cetak beserta desain label (hilangkan centang untuk tulisan saja)</label>
      <div class="only-b tabs2"><button data-set="karakter">🧒 Karakter</button><button data-set="tema">🎨 Tema</button></div>
      <div class="designs"><span class="arr" id="aL">‹</span><div class="dl" id="dl"></div><span class="arr" id="aR">›</span></div>
      <div class="only-b" style="font-size:13px;margin:0 0 2px 48px"><a href="#" id="cdLink" style="color:#1b4fc4;font-weight:600">🖼️ Pakai desain / logo sendiri</a></div>
@@ -481,5 +482,36 @@ body.dark #gSum,body.dark #gHint{color:#e2e8f0}
 })();
 </script>
 
+<style id="desain-cetak">
+.page .c .ud{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.5mm 5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ud .bd{position:absolute;inset:1.2mm;border-style:solid;border-width:.4mm;border-radius:1.8mm}
+.ud .t{font-family:'Great Vibes',cursive;font-size:15pt;line-height:1.1;white-space:nowrap}
+.ud .pl{height:auto;padding:0;color:inherit}
+.ud .fl{position:absolute;font-size:11pt;line-height:1}
+.ud .fl.tl{left:1.6mm;top:1.6mm}.ud .fl.tr{right:1.6mm;top:1.6mm;font-size:11pt}
+.ud .fl.bl{left:1.6mm;bottom:1.6mm;font-size:11pt}.ud .fl.br{right:1.6mm;bottom:1.6mm}
+</style>
+<script id="desain-cetak-js">
+/* Label undangan dicetak beserta desain yang dipilih */
+(function(){
+ if(typeof html!=='function') return;
+ var asli=html, cek=document.getElementById('cetakDesain');
+ cek.checked=S.opt.cetakDesain!==false;
+ cek.onchange=function(){S.opt.cetakDesain=cek.checked;save()};
+ html=function(b,guide,test){
+  var hasil=asli(b,guide,test);
+  if(S.mode!=='undangan'||test||!cek.checked) return hasil;
+  var wadah=document.createElement('template'); wadah.innerHTML=hasil;
+  var f=flowers[S.design];
+  wadah.content.querySelectorAll('.c > .pl').forEach(function(teks){
+   var kartu=document.createElement('div'); kartu.className='ud d'+S.design;
+   kartu.innerHTML='<div class="bd"></div><span class="fl tl">'+f[0]+'</span><span class="fl tr">'+f[1]+'</span><span class="fl bl">'+f[0]+'</span><span class="fl br">'+f[1]+'</span><div class="t">Undangan</div>';
+   teks.replaceWith(kartu); kartu.appendChild(teks);
+   teks.querySelectorAll('div').forEach(function(d){var pt=parseFloat(d.style.fontSize)*.85;d.style.fontSize=pt+'pt';d.style.lineHeight=LH(pt)+'mm'});
+  });
+  return wadah.innerHTML;
+ };
+})();
+</script>
 </body>
 </html>
